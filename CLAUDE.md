@@ -67,3 +67,11 @@ One module per file; filename matches module name.
 - Prefer measurements over opinions. Label every number: sim, synthesis,
   or board.
 - When a test fails, find the root cause before touching the test.
+
+## Archify
+[archify explainer: always-on] Make an Archify explainer page for every reply
+that reaches a conclusion (compact, at most four panels), deliver it without
+opening it, and end the reply with its link. Build it in `.archify/`
+(gitignored), then publish the finished HTML as a Claude Artifact with the
+Artifact tool and end the reply with the artifact link instead of the local
+path. Skip it for chat, one-line answers and raw command output.
