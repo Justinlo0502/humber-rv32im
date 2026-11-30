@@ -75,3 +75,9 @@ opening it, and end the reply with its link. Build it in `.archify/`
 (gitignored), then publish the finished HTML as a Claude Artifact with the
 Artifact tool and end the reply with the artifact link instead of the local
 path. Skip it for chat, one-line answers and raw command output.
+Also save a PNG of every page as a record, next to the HTML in the same
+`.archify/` folder, with the same stem. Archify has no CLI PNG export, so
+screenshot the finished HTML with the bundled headless Chrome:
+`"$ARCHIFY_CHROME" --no-sandbox --hide-scrollbars --window-size=1600,1500 --virtual-time-budget=4000 --screenshot=<abs-dir>/<stem>.png file://<abs-dir>/<stem>.html`
+Check the PNG exists and is non-empty before replying, and mention its path
+after the artifact link. If the screenshot fails, say so; don't skip silently.
