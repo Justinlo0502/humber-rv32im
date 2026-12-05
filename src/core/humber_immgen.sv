@@ -14,6 +14,15 @@
 //
 // Every format except U sign-extends from instr[31], so the sign bit is
 // always the same wire. That is deliberate: it keeps the sign path short.
+
+/*
+Takes the FMT from the instruction (I, S, B, U, J (R not needed))
+decodes imm based on what format it is
+
+imm
+it's a data signal that directly sends to the ALU as a constant (not need to
+waste cycles retrieving from the register)
+*/
 module humber_immgen
     import humber_pkg::*;
 (
