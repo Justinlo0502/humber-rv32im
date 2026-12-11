@@ -29,6 +29,6 @@ end
 
 assign imem_addr = pc_d;
 assign pc = pc_q;
-assign insrt = imem_rdata;
+assign instr = imem_rdata;
 
 endmodule
