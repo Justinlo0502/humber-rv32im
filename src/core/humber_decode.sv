@@ -14,7 +14,7 @@ module humber_decode
     input logic [31:0]              instr,
 
     output instr_fmt_e              fmt,
-    output logic                    illegal,
+    output logic                    illegal,        // for immgen
 
     output logic [4:0]              rs1,
     output logic [4:0]              rs2,
