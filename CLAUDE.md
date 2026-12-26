@@ -28,8 +28,10 @@ Stage 0 (setup and spec). Update this line at every stopping point.
 - Generated files never get committed (see .gitignore).
 
 ## Layout
-Modeled on the public OFS layout (github.com/OFS/ofs-agx5-pcie-attach).
+Own layout, grouped by what the code does (not modeled on OFS).
 src/{core,cache,coherence,soc,top}  sim/  verification/  syn/  sw/  tools/  docs/
+- src/core is flat, with no per-stage folders: some blocks (regfile, hazard
+  logic, CSRs) span several stages.
 - src: RTL. sim: Verilator testbenches, unit tests, run scripts, Spike lockstep.
 - verification: formal (SymbiYosys, riscv-formal), litmus tests, coverage.
 - syn: Quartus project, .qsf/.sdc, DE1-SoC pin assignments.
@@ -67,17 +69,3 @@ One module per file; filename matches module name.
 - Prefer measurements over opinions. Label every number: sim, synthesis,
   or board.
 - When a test fails, find the root cause before touching the test.
-
-## Archify
-[archify explainer: always-on] Make an Archify explainer page for every reply
-that reaches a conclusion (compact, at most four panels), deliver it without
-opening it, and end the reply with its link. Build it in `.archify/`
-(gitignored), then publish the finished HTML as a Claude Artifact with the
-Artifact tool and end the reply with the artifact link instead of the local
-path. Skip it for chat, one-line answers and raw command output.
-Also save a PNG of every page as a record, next to the HTML in the same
-`.archify/` folder, with the same stem. Archify has no CLI PNG export, so
-screenshot the finished HTML with the bundled headless Chrome:
-`"$ARCHIFY_CHROME" --no-sandbox --hide-scrollbars --window-size=1600,1500 --virtual-time-budget=4000 --screenshot=<abs-dir>/<stem>.png file://<abs-dir>/<stem>.html`
-Check the PNG exists and is non-empty before replying, and mention its path
-after the artifact link. If the screenshot fails, say so; don't skip silently.
