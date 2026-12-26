@@ -16,6 +16,9 @@ package humber_pkg;
     } alu_op_e;
 
     // RV32I base opcodes (instr[6:0]), from the unprivileged ISA manual's opcode map
+    // Most modules that import this package use only some of these (or none), so
+    // lint with -Wall would report the rest as unused. Waived for this block only.
+    /* verilator lint_off UNUSEDPARAM */
     localparam logic [6:0] OPC_LOAD     = 7'b0000011;
     localparam logic [6:0] OPC_MISC_MEM = 7'b0001111;   // FENCE
     localparam logic [6:0] OPC_OP_IMM   = 7'b0010011;
@@ -28,6 +31,7 @@ package humber_pkg;
     localparam logic [6:0] OPC_JALR     = 7'b1100111;
     localparam logic [6:0] OPC_JAL      = 7'b1101111;
     localparam logic [6:0] OPC_SYSTEM   = 7'b1110011;   // ECALL, EBREAK, CSR*
+    /* verilator lint_on UNUSEDPARAM */
 
     // instruction format: selects the immediate encoding
     typedef enum logic [2:0] {
